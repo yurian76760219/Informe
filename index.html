@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Informes - Colegio Santiago León de Chongos Bajo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="header-top">
+
+                <div class="logo-section">
+                    <div class="logo-placeholder" id="logoContainer">
+                        <span class="logo-icon">🏫</span>
+                        <button class="upload-logo-btn" onclick="uploadLogo()">Subir Logo</button>
+                    </div>
+                    <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+                </div>
+
+                <div class="school-info">
+                    <h1>Colegio Santiago León de Chongos Bajo</h1>
+                    <p class="subtitle">Sistema de Gestión de Informes Docentes</p>
+                    <p class="school-details">Chongos Bajo, Junín - Perú</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue">📅</div>
+                <div class="stat-value">2025</div>
+                <div class="stat-label">Año Académico</div>
+                <div class="stat-sublabel">Noviembre</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-green">📚</div>
+                <div class="stat-value">Secundaria</div>
+                <div class="stat-label">Nivel Educativo</div>
+                <div class="stat-sublabel">Gestión Académica</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-orange">🎓</div>
+                <div class="stat-value" id="activityCount">0</div>
+                <div class="stat-label">Actividades Registradas</div>
+                <div class="stat-sublabel">Este mes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">📊</div>
+                <div class="stat-value" id="fileCount">0</div>
+                <div class="stat-label">Documentos Adjuntos</div>
+                <div class="stat-sublabel">Archivos totales</div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content-grid-full">
+            <div class="card activities-card">
+                <div class="month-header">
+                    <h2 class="card-title">📅 Actividades y Documentos - Noviembre 2025</h2>
+                    <button class="add-activity-btn" onclick="showAddActivityForm()">
+                        <span>+</span> Nueva Actividad
+                    </button>
+                </div>
+
+                <!-- FORMULARIO DE ACTIVIDAD -->
+                <div id="addActivityForm" class="add-form hidden">
+                    <h3>📝 Agregar Nueva Actividad</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fecha:</label>
+                            <input type="date" id="activityDate" class="form-input" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tipo:</label>
+                            <select id="activityType" class="form-input">
+                                <option value="Evaluación">📝 Evaluación</option>
+                                <option value="Proyecto">📊 Proyecto</option>
+                                <option value="Reunión">👥 Reunión</option>
+                                <option value="Presentación">🎯 Presentación</option>
+                                <option value="Tarea">📚 Tarea</option>
+                                <option value="Evento">🎉 Evento</option>
+                                <option value="Informe">📋 Informe</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Título:</label>
+                        <input type="text" id="activityTitle" class="form-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción:</label>
+                        <textarea id="activityDesc" class="form-input" rows="3"></textarea>
+                    </div>
+
+                    <!-- LINK -->
+                    <div class="form-group">
+                        <label></label>
+                        <input type="text" id="activityLink" class="form-input"
+                               placeholder="https://docs.google.com/document/d/1XcxcoofE9lADsmYG0CNktUC38GRRd3SP8GfqbJlZUkg/edit?tab=t.0">
+                    </div>
+
+                    <!-- ARCHIVOS MULTIPLES -->
+                    <div class="form-group">
+                        <label>Adjuntar Archivos (múltiples):</label>
+
+                        <div class="file-upload-area" onclick="document.getElementById('activityFiles').click()">
+                            <div class="upload-icon">📎</div>
+                            <p>Click para seleccionar archivos</p>
+                        </div>
+
+                        <input type="file" id="activityFiles" multiple style="display:none;" onchange="displaySelectedFiles(event)">
+                        <div id="selectedFilesList" class="selected-files"></div>
+                    </div>
+
+                    <!-- ARCHIVO PRINCIPAL (uno) -->
+                    <div class="form-group">
+                        <label>Subir archivo principal (Word / PDF / etc.)</label>
+                        <div class="file-upload-area" onclick="document.getElementById('activityFileSingle').click()">
+                            <div class="upload-icon">📄</div>
+                            <p>Click para seleccionar archivo principal</p>
+                        </div>
+                        <input type="file" id="activityFileSingle" style="display:none;" onchange="selectMainFile(event)">
+                        <div id="mainFileName" class="selected-files"></div>
+
+                        <!-- Botón para usar el ejemplo subido al entorno (imagen) -->
+                        <div style="margin-top:8px;">
+                            <button type="button" class="btn-small" onclick="useExampleFile()">Usar archivo ejemplo</button>
+                            <small style="color:#666; margin-left:8px;">(ruta local: /mnt/data/cf6b816d-022a-42a5-9102-32b123015f8b.png)</small>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button class="btn-save" onclick="addActivity()">💾 Guardar</button>
+                        <button class="btn-cancel" onclick="hideAddActivityForm()">✖ Cancelar</button>
+                    </div>
+                </div>
+
+                <!-- TIMELINE -->
+                <div class="activities-timeline" id="activitiesList"></div>
+
+                <!-- ESTADO VACÍO -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📭</div>
+                    <h3>No hay actividades registradas</h3>
+                    <p>Agrega tu primera actividad</p>
+                    <button class="add-activity-btn" onclick="showAddActivityForm()">+ Agregar</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- EXPORTAR PDF -->
+        <div class="card export-section">
+            <h2 class="card-title">📥 Exportar Informe Completo</h2>
+            <p>Descarga el informe mensual</p>
+            <button onclick="generatePDF()" class="export-btn">📄 Generar Informe (imprimir a PDF)</button>
+        </div>
+
+    </div>
+</body>
+</html>
